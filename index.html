@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Complaint System</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-messaging-compat.js"></script>
+</head>
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-city" aria-hidden="true"></i>
+                <span>SmartComplaint</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="complaints">My Complaints</a>
+                <a href="#" class="nav-link" data-page="profile">Profile</a>
+                <a href="#" class="nav-link" id="loginBtn">Login</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero-section">
+                <h1>Report Municipal Issues Easily</h1>
+                <p>Help make your city cleaner and safer by reporting problems directly to municipal authorities</p>
+                <button class="btn-primary" id="reportIssueBtn">Report an Issue</button>
+            </div>
+            
+            <div class="features-section">
+                <h2>How It Works</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <h3>Pin Location</h3>
+                        <p>Mark the exact location of the issue on a map</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-camera" aria-hidden="true"></i>
+                        <h3>Add Photos</h3>
+                        <p>Upload photos to help authorities understand the problem</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tasks" aria-hidden="true"></i>
+                        <h3>Track Status</h3>
+                        <p>Monitor the progress of your complaint in real-time</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Register Page -->
+        <section id="auth-page" class="page">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+                
+                <form id="login-form" class="auth-form active" aria-labelledby="login-heading">
+                    <h2 id="login-heading">Login to Your Account</h2>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required aria-required="true">
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                
+                <form id="register-form" class="auth-form" aria-labelledby="register-heading">
+                    <h2 id="register-heading">Create New Account</h2>
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <input type="tel" id="register-phone" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" required aria-required="true">
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Report Issue Page -->
+        <section id="report-page" class="page">
+            <div class="page-header">
+                <h2>Report a Municipal Issue</h2>
+                <p>Provide details about the problem you've encountered</p>
+            </div>
+            
+            <form id="complaint-form" class="complaint-form" aria-labelledby="report-page-heading">
+                <div class="form-group">
+                    <label for="issue-type">Issue Type</label>
+                    <select id="issue-type" required aria-label="Select the type of municipal issue" title="Select Issue Type">
+                        <option value="">Select Issue Type</option>
+                        <option value="garbage">Garbage Accumulation</option>
+                        <option value="pothole">Pothole</option>
+                        <option value="water">Water Supply Issue</option>
+                        <option value="streetlight">Streetlight Problem</option>
+                        <option value="drainage">Drainage Issue</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issue-location">Location</label>
+                    <div id="map-container" class="map-container" role="application" aria-label="Interactive map for selecting issue location">
+                        <!-- Map will be loaded here -->
+                    </div>
+                    <input type="hidden" id="latitude" aria-label="Latitude coordinate">
+                    <input type="hidden" id="longitude" aria-label="Longitude coordinate">
+                    <input type="text" id="location-text" placeholder="Or enter address manually" aria-label="Location address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="issue-description">Description</label>
+                    <textarea id="issue-description" placeholder="Provide details about the issue..." required aria-label="Detailed description of the issue"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issue-photo">Add Photo (Optional)</label>
+                    <div class="photo-upload">
+                        <input type="file" id="issue-photo" accept="image/*" class="file-input-hidden" aria-label="Upload photo of the issue">
+                        <div id="photo-preview" class="photo-preview" role="img" aria-label="Preview of uploaded photo"></div>
+                        <button type="button" id="upload-photo-btn" class="btn-secondary" aria-label="Upload photo button">
+                            <i class="fas fa-camera" aria-hidden="true"></i> Add Photo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-complaint" aria-label="Cancel complaint submission">Cancel</button>
+                    <button type="submit" class="btn-primary" aria-label="Submit complaint">Submit Complaint</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- My Complaints Page -->
+        <section id="complaints-page" class="page">
+            <div class="page-header">
+                <h2>My Complaints</h2>
+                <p>Track the status of your reported issues</p>
+            </div>
+            
+            <div id="complaints-list" class="complaints-list">
+                <!-- Complaints will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile-page" class="page">
+            <div class="page-header">
+                <h2>My Profile</h2>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profile-name">User Name</h3>
+                        <p id="profile-email">user@example.com</p>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <h4 id="total-complaints">0</h4>
+                        <p>Total Complaints</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="resolved-complaints">0</h4>
+                        <p>Resolved</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4 id="pending-complaints">0</h4>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button class="btn-secondary" id="edit-profile">Edit Profile</button>
+                    <button class="btn-logout" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Smart Complaint System. All rights reserved.</p>
+            <p><a href="admin.html" class="footer-link">Admin Panel</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/api.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/notifications.js"></script>
+</body>
+</html>

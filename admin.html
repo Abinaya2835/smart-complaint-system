@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Smart Complaint System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Skip link for accessibility -->
+    <a href="#admin-main" class="skip-link">Skip to main content</a>
+
+    <!-- Admin Login Page -->
+    <section id="admin-login-page" class="admin-login-page">
+        <div class="admin-login-container">
+            <div class="admin-login-card">
+                <div class="admin-login-header">
+                    <i class="fas fa-city" aria-hidden="true"></i>
+                    <h1>Admin Panel</h1>
+                    <p>Smart Complaint System</p>
+                </div>
+                
+                <form id="admin-login-form" class="admin-login-form">
+                    <h2>Admin Login</h2>
+                    <div class="form-group">
+                        <label for="admin-email">Email</label>
+                        <input type="email" id="admin-email" required aria-required="true" placeholder="Enter admin email">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-password">Password</label>
+                        <input type="password" id="admin-password" required aria-required="true" placeholder="Enter admin password">
+                    </div>
+                    <button type="submit" class="btn-primary">Login as Admin</button>
+                    
+                    <div class="demo-credentials">
+                        <h3>Demo Credentials:</h3>
+                        <p><strong>Email:</strong> admin@smartcomplaint.com</p>
+                        <p><strong>Password:</strong> admin123</p>
+                    </div>
+                    
+                    <div class="admin-login-footer">
+                        <a href="index.html" class="back-to-app">← Back to Main App</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel (Hidden until logged in) -->
+    <div id="admin-panel" class="admin-panel" >
+        <!-- Admin Navigation -->
+        <nav id="admin-navbar" aria-label="Admin navigation">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-city" aria-hidden="true"></i>
+                    <span>Admin Panel</span>
+                </div>
+                <div class="nav-menu">
+                    <span class="admin-welcome">Welcome, Admin</span>
+                    <a href="index.html" class="nav-link">Back to App</a>
+                    <a href="#" class="nav-link" id="adminLogout">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="admin-container">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar" aria-label="Admin sidebar navigation">
+                <div class="sidebar-menu">
+                    <a href="#" class="menu-item active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="complaints">
+                        <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+                        <span>Complaints</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="users">
+                        <i class="fas fa-users" aria-hidden="true"></i>
+                        <span>Users</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="reports">
+                        <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="admin-main" id="admin-main">
+                <!-- Dashboard Page -->
+                <section id="admin-dashboard" class="admin-page active">
+                    <div class="page-header">
+                        <h1>Dashboard Overview</h1>
+                        <p>Municipal complaint management system</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon total">
+                                <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-complaints-count">0</h3>
+                                <p>Total Complaints</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-clock" aria-hidden="true"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pending-complaints-count">0</h3>
+                                <p>Pending</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon progress">
+                                <i class="fas fa-spinner" aria-hidden="true"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="progress-complaints-count">0</h3>
+                                <p>In Progress</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon resolved">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="resolved-complaints-count">0</h3>
+                                <p>Resolved</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-grid">
+                        <div class="chart-container">
+                            <h3>Complaints by Type</h3>
+                            <div id="complaints-chart" class="chart-content"></div>
+                        </div>
+                        <div class="recent-container">
+                            <h3>Recent Complaints</h3>
+                            <div id="recent-complaints-list" class="recent-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Complaints Management Page -->
+                <section id="admin-complaints" class="admin-page">
+                    <div class="page-header">
+                        <h1>Complaints Management</h1>
+                        <div class="page-actions">
+                            <div class="filter-group">
+                                <select id="status-filter" aria-label="Filter complaints by status" title="Filter by Status">
+                                    <option value="">All Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="resolved">Resolved</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                                <select id="type-filter" aria-label="Filter complaints by type" title="Filter by Type">
+                                    <option value="">All Types</option>
+                                    <option value="garbage">Garbage</option>
+                                    <option value="pothole">Pothole</option>
+                                    <option value="water">Water</option>
+                                    <option value="streetlight">Streetlight</option>
+                                    <option value="drainage">Drainage</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="complaints-table-container">
+                        <table class="complaints-table" aria-label="Complaints management table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">User</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Location</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaints-table-body">
+                                <!-- Complaints will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Users Page -->
+                <section id="admin-users" class="admin-page">
+                    <div class="page-header">
+                        <h1>Users Management</h1>
+                    </div>
+                    <div class="users-table-container">
+                        <table class="users-table" aria-label="Users management table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Phone</th>
+                                    <th scope="col">Complaints</th>
+                                    <th scope="col">Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Users will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reports Page -->
+                <section id="admin-reports" class="admin-page">
+                    <div class="page-header">
+                        <h1>Reports & Analytics</h1>
+                    </div>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Monthly Complaints</h3>
+                            <div id="monthly-chart" class="chart-content"></div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Resolution Rate</h3>
+                            <div id="resolution-chart" class="chart-content"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
